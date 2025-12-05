@@ -9,4 +9,4 @@ client = AsyncMongoClient(MONGO_URL)
 db = client[DB_NAME]
 
 users = db["users"]
-tasks = db["messaggi"]
+messaggi = db["messaggi"]

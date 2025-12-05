@@ -12,7 +12,7 @@ async function login() {
     alert(data.message || data.error);
 
     if (res.status === 200)
-        location.href = "tasks.html";
+        location.href = "messaggi.html";
 }
 
 
@@ -54,23 +54,20 @@ async function loadTasks() {
 
     data.items.forEach(t => {
         const li = document.createElement("li");
-        li.className = t.done ? "done" : "";
-
+        
         // Testo
         const textSpan = document.createElement("span");
-        textSpan.textContent = t.text;
+        textSpan.textContent = t.text + " - " + t.dataeora;
 
         // Area icone
         const actions = document.createElement("div");
 
-        // 🗑 icona
-        if
+        // Pulsante elimina
         const del = document.createElement("button");
         del.className = "icon-btn";
         del.innerHTML = '<i class="fa-solid fa-trash" title="Elimina"></i>';
         del.onclick = () => deleteTask(t.id);
 
-        actions.appendChild(toggle);
         actions.appendChild(del);
 
         li.appendChild(textSpan);
@@ -81,6 +78,11 @@ async function loadTasks() {
 
 async function addTask() {
     const text = document.getElementById("taskText").value;
+    
+    if (!text.trim()) {
+        alert("Inserisci un testo!");
+        return;
+    }
 
     await fetch("/api/tasks", {
         method: "POST",
@@ -88,16 +90,7 @@ async function addTask() {
         body: JSON.stringify({text})
     });
 
-    loadTasks();
-}
-
-async function updateTask(id, done) {
-    await fetch(`/api/tasks/${id}`, {
-        method: "PUT",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({done})
-    });
-
+    document.getElementById("taskText").value = "";
     loadTasks();
 }
 
@@ -107,5 +100,6 @@ async function deleteTask(id) {
     loadTasks();
 }
 
-if (location.pathname.endsWith("tasks.html"))
+if (location.pathname.endsWith("messaggi.html"))
     loadTasks();
+

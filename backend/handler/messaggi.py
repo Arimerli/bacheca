@@ -2,7 +2,7 @@ import tornado.escape
 from bson import ObjectId
 from backend.db import messaggi
 from backend.handler.persone import BaseHandler
-import datetime
+from datetime import datetime
 
 data = datetime.now()
 data_bella = data.strftime("%d/%m/%Y %H:%M:%S")
