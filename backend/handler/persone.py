@@ -3,6 +3,7 @@ import tornado.escape
 import bcrypt
 from backend.db import users
 
+
 class BaseHandler(tornado.web.RequestHandler):
     def get_current_user(self):
         user_cookie = self.get_secure_cookie("user")
@@ -15,9 +16,15 @@ class BaseHandler(tornado.web.RequestHandler):
         self.set_header("Content-Type", "application/json")
         self.write(tornado.escape.json_encode(data))
 
+
 class RegisterHandler(BaseHandler):
     async def post(self):
-        body = tornado.escape.json_decode(self.request.body)
+
+        try:
+            body = tornado.escape.json_decode(self.request.body)
+        except:
+            return self.write_json({"error": "JSON non valido"}, 400)
+
         email = body.get("email", "").strip()
         password = body.get("password", "")
 
@@ -28,7 +35,8 @@ class RegisterHandler(BaseHandler):
         if existing:
             return self.write_json({"error": "Utente già registrato"}, 400)
 
-        hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
+        # ✅ FIX: bcrypt restituisce bytes → convertito in stringa
+        hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
         await users.insert_one({
             "email": email,
@@ -37,9 +45,15 @@ class RegisterHandler(BaseHandler):
 
         return self.write_json({"message": "Registrazione completata"}, 201)
 
+
 class LoginHandler(BaseHandler):
     async def post(self):
-        body = tornado.escape.json_decode(self.request.body)
+
+        try:
+            body = tornado.escape.json_decode(self.request.body)
+        except:
+            return self.write_json({"error": "JSON non valido"}, 400)
+
         email = body.get("email", "").strip()
         password = body.get("password", "")
 
@@ -47,7 +61,8 @@ class LoginHandler(BaseHandler):
         if not user:
             return self.write_json({"error": "Credenziali errate"}, 401)
 
-        if not bcrypt.checkpw(password.encode(), user["password"]):
+        # ✅ FIX: la password ora è stringa → va ricodificata in bytes
+        if not bcrypt.checkpw(password.encode(), user["password"].encode()):
             return self.write_json({"error": "Credenziali errate"}, 401)
 
         user_data = {
@@ -58,10 +73,8 @@ class LoginHandler(BaseHandler):
         self.set_secure_cookie("user", tornado.escape.json_encode(user_data))
         return self.write_json({"message": "Login effettuato", "user": user_data})
 
+
 class LogoutHandler(BaseHandler):
     async def post(self):
         self.clear_cookie("user")
         return self.write_json({"message": "Logout effettuato"})
-
-
-

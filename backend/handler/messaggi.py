@@ -32,6 +32,7 @@ class TasksHandler(BaseHandler):
 
         body = tornado.escape.json_decode(self.request.body)
         text = body.get("text", "").strip()
+        text = str(text) + " -- autore: " + str(user["email"])
 
 
         if not text:
