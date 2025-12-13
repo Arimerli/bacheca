@@ -43,6 +43,7 @@ async function logout() {
 async function loadTasks() {
     const res = await fetch("/api/tasks");
 
+
     if (res.status !== 200) {
         location.href = "login.html";
         return;
@@ -54,7 +55,7 @@ async function loadTasks() {
 
     data.items.forEach(t => {
         const li = document.createElement("li");
-        
+
         // Testo
         const textSpan = document.createElement("span");
         textSpan.textContent = t.text + " - " + t.dataeora;
@@ -63,12 +64,14 @@ async function loadTasks() {
         const actions = document.createElement("div");
 
         // Pulsante elimina
-        const del = document.createElement("button");
-        del.className = "icon-btn";
-        del.innerHTML = '<i class="fa-solid fa-trash" title="Elimina"></i>';
-        del.onclick = () => deleteTask(t.id);
-
-        actions.appendChild(del);
+        if(t.deletable === "True"){
+            li.style.backgroundColor = "#b7a3cf";
+            const del = document.createElement("button");
+            del.className = "icon-btn";
+            del.innerHTML = '<i class="fa-solid fa-trash" title="Elimina"></i>';
+            del.onclick = () => deleteTask(t.id);
+            actions.appendChild(del);
+        }
 
         li.appendChild(textSpan);
         li.appendChild(actions);
