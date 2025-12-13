@@ -81,7 +81,7 @@ async function loadTasks() {
 
 async function addTask() {
     const text = document.getElementById("taskText").value;
-    
+
     if (!text.trim()) {
         alert("Inserisci un testo!");
         return;
@@ -102,9 +102,6 @@ async function deleteTask(id) {
     await fetch(`/api/tasks/${id}/delete`, {method: "DELETE"});
     loadTasks();
 }
-
-async function filtTask(scelta):
-    await fetch(`/api/tasks`, {method: "GET"});
 
 if (location.pathname.endsWith("messaggi.html"))
     loadTasks();
