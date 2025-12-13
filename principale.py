@@ -2,6 +2,7 @@ import asyncio
 import tornado.web
 import tornado.escape
 
+
 from backend.db import COOKIE_SECRET, PORT
 from backend.handler.persone import RegisterHandler, LoginHandler, LogoutHandler
 from backend.handler.messaggi import TasksHandler, TaskDeleteHandler
