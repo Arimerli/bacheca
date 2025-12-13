@@ -16,11 +16,22 @@ class TasksHandler(BaseHandler):
         cursor = messaggi.find()
         out = []
         async for t in cursor:
-            out.append({
-                "id": str(t["_id"]),
-                "text": t["text"],
-                "dataeora": t["dataeora"],
-            })
+            print(str(t["user_id"]), str(user["id"]))
+            if str(t["user_id"]) == str(user["id"]):
+                out.append({
+                    "id": str(t["_id"]),
+                    "text": t["text"],
+                    "dataeora": t["dataeora"],
+                    "deletable": "True"
+                })
+
+            else:
+                out.append({
+                    "id": str(t["_id"]),
+                    "text": t["text"],
+                    "dataeora": t["dataeora"],
+                    "deletable": "False"
+                })
 
         return self.write_json({"items": out})
 

@@ -17,7 +17,12 @@
 
     <input id="taskText" placeholder="Nuova task...">
     <button onclick="addTask()">➕ Aggiungi</button>
-
+    <select name="categoria" onchange="this.form.submit()" onchange="filtTask(scelta)">
+        <option value="">Date</option>
+        <!--  {% for cat in categories %}
+            <option value="data" {% if cat == selected %} selected {% end %}></option>
+        {% end %} -->
+    </select>
     <ul id="taskList"></ul>
 
     <button onclick="logout()" class="logout">Logout</button>

@@ -103,6 +103,9 @@ async function deleteTask(id) {
     loadTasks();
 }
 
+async function filtTask(scelta):
+    await fetch(`/api/tasks`, {method: "GET"});
+
 if (location.pathname.endsWith("messaggi.html"))
     loadTasks();
 
